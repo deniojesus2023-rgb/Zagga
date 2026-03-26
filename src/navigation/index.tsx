@@ -4,8 +4,8 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { View, Text, StyleSheet } from 'react-native';
 import { Colors } from '../theme';
+import { useAuth } from '../hooks/useAuth';
 
-// Screens
 import SplashScreen from '../screens/SplashScreen';
 import OnboardingScreen from '../screens/OnboardingScreen';
 import LoginScreen from '../screens/LoginScreen';
@@ -35,19 +35,18 @@ export type TabParamList = {
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Tab = createBottomTabNavigator<TabParamList>();
 
+const TAB_ICONS: Record<string, string> = {
+  Home: '⚽',
+  MeusBoloes: '🏆',
+  Ranking: '📊',
+  Ofertas: '💰',
+  MinhaConta: '👤',
+};
+
 function TabIcon({ name, focused }: { name: string; focused: boolean }) {
-  const icons: Record<string, string> = {
-    Home: '⚽',
-    MeusBoloes: '🏆',
-    Ranking: '📊',
-    Ofertas: '💰',
-    MinhaConta: '👤',
-  };
   return (
     <View style={styles.tabIcon}>
-      <Text style={[styles.tabIconText, focused && styles.tabIconFocused]}>
-        {icons[name]}
-      </Text>
+      <Text style={styles.tabIconText}>{TAB_ICONS[name]}</Text>
       {focused && <View style={styles.tabDot} />}
     </View>
   );
@@ -75,14 +74,23 @@ function MainTabs() {
 }
 
 export default function AppNavigator() {
+  const { session } = useAuth();
+
   return (
     <NavigationContainer>
       <Stack.Navigator screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="Splash" component={SplashScreen} />
-        <Stack.Screen name="Onboarding" component={OnboardingScreen} />
-        <Stack.Screen name="Login" component={LoginScreen} />
-        <Stack.Screen name="Main" component={MainTabs} />
-        <Stack.Screen name="Palpites" component={PalpitesScreen} />
+        {session ? (
+          <>
+            <Stack.Screen name="Main" component={MainTabs} />
+            <Stack.Screen name="Palpites" component={PalpitesScreen} />
+          </>
+        ) : (
+          <>
+            <Stack.Screen name="Splash" component={SplashScreen} />
+            <Stack.Screen name="Onboarding" component={OnboardingScreen} />
+            <Stack.Screen name="Login" component={LoginScreen} />
+          </>
+        )}
       </Stack.Navigator>
     </NavigationContainer>
   );
@@ -97,22 +105,11 @@ const styles = StyleSheet.create({
     paddingBottom: 10,
     paddingTop: 8,
   },
-  tabLabel: {
-    fontSize: 11,
-    fontWeight: '600',
-  },
-  tabIcon: {
-    alignItems: 'center',
-  },
-  tabIconText: {
-    fontSize: 20,
-  },
-  tabIconFocused: {},
+  tabLabel: { fontSize: 11, fontWeight: '600' },
+  tabIcon: { alignItems: 'center' },
+  tabIconText: { fontSize: 20 },
   tabDot: {
-    width: 4,
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: Colors.neonGreen,
-    marginTop: 2,
+    width: 4, height: 4, borderRadius: 2,
+    backgroundColor: Colors.neonGreen, marginTop: 2,
   },
 });

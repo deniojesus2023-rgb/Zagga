@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0A0A0A;
+  --card: #1A1A1A;
+  --border: rgba(255,255,255,0.08);
+  --neon: #39FF14;
+}
+
+body {
+  background-color: var(--bg);
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #111; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #39FF14; }
+
+.neon-text {
+  text-shadow: 0 0 10px rgba(57,255,20,0.8), 0 0 20px rgba(57,255,20,0.4);
+}
+
+.neon-border {
+  border-color: rgba(57,255,20,0.5);
+  box-shadow: 0 0 8px rgba(57,255,20,0.2);
+}
+
+.btn-neon {
+  @apply bg-neon-green text-dark-900 font-bold px-4 py-2 rounded-lg transition-all hover:shadow-neon hover:brightness-110 active:scale-95;
+}
+
+.card {
+  @apply bg-dark-100 border border-white/8 rounded-xl p-4;
+}
+
+.table-row {
+  @apply border-b border-white/5 hover:bg-dark-200 transition-colors;
+}
+
+.badge-active {
+  @apply bg-neon-green/10 text-neon-green border border-neon-green/30 text-xs px-2 py-0.5 rounded-full font-semibold;
+}
+
+.badge-finished {
+  @apply bg-white/5 text-gray-400 border border-white/10 text-xs px-2 py-0.5 rounded-full font-semibold;
+}
+
+.badge-draft {
+  @apply bg-yellow-500/10 text-yellow-400 border border-yellow-500/30 text-xs px-2 py-0.5 rounded-full font-semibold;
+}
